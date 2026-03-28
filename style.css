@@ -1,0 +1,198 @@
+:root {
+  /* Layout */
+  --mobile-width: 23.4375rem; /* 375px */
+  --desktop-width: 64rem; /* 1024px */
+
+  /* Spacing */
+  --padding-x: clamp(2rem, 4vw, 3.5rem);
+  --padding-y: clamp(2rem, 4vw, 3.5rem);
+  --gap: clamp(1rem, 2vw, 1.5rem);
+
+  /* Colors */
+  --color-very-dark-grayish-blue: hsl(217, 19%, 35%);
+  --color-desaturated-dark-blue: hsl(214, 17%, 51%);
+  --color-grayish-blue: hsl(212, 23%, 69%);
+  --color-light-grayish-blue: hsl(210, 46%, 95%);
+
+  /* Typography */
+  --font-family-heading: "Manrope", sans-serif;
+  --font-family-body: "Manrope", sans-serif;
+
+  /* Font weights */
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+  width: 100%;
+  background-color: var(--color-grayish-blue);
+}
+
+.main {
+  width: 100%;
+  background: var(--color-grayish-blue);
+  padding-inline: clamp(1rem, 4vw, 2rem);
+  padding-block: clamp(4rem, 4vw, 5rem);
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-medium);
+  display: block;
+}
+img {
+  display: block;
+  width: 100%;
+  border-radius: inherit;
+}
+
+.tarjet {
+  display: grid;
+  grid-template-areas:
+    "imagen"
+    "cuerpo"
+    "pies";
+  background-color: var(--color-light-grayish-blue);
+  line-height: 1.5;
+  border-radius: 1rem 1rem 1rem 1rem;
+  margin: 0 auto;
+}
+
+.tarjet__img {
+  grid-area: imagen;
+  border-radius: 1rem 1rem 0 0;
+}
+.tarjet__featured {
+  grid-area: cuerpo;
+  display: flex;
+  flex-direction: column;
+  padding-inline: var(--padding-x);
+  padding-block-start: var(--padding-y);
+  padding-block-end: clamp(1rem, 2vw, 1.2rem);
+  gap: var(--gap);
+}
+.tarjet__title {
+  color: var(--color-very-dark-grayish-blue);
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(1.1rem, 4vw, 2.7rem); 
+}
+
+.tarjet__description {
+  color: var(--color-desaturated-dark-blue);
+  font-size: clamp(0.88rem, 2vw, 1.7rem);
+}
+
+.tarjet__footer {
+  grid-area: pies;
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+  padding-inline: var(--padding-x);
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
+  border-radius: 0 0 1rem 1rem;
+  position: relative;
+}
+
+.tarjet__name {
+  font-size: clamp(0.88rem, 2vw, 2rem);
+  color: var(--color-very-dark-grayish-blue);
+  font-weight: var(--font-weight-bold);
+}
+.tarjet__fecha {
+  font-size: clamp(0.84rem, 2vw, 1.8rem);
+  color: var(--color-desaturated-dark-blue);
+}
+
+.tarjet__button {
+  width: 2rem;
+  border-radius: 50%;
+  border: none;
+  padding: 0.5rem;
+  background-color: hsl(212, 23%, 80%);
+  cursor: pointer;
+  margin-left: auto;
+}
+.tarjet__perfil-img {
+  width: 2.5rem;
+}
+.tarjet__perfil-img img {
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+}
+
+.tarjet__share {
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+  background-color: var(--color-very-dark-grayish-blue);
+}
+
+.tarjet__share p {
+  letter-spacing: 0.3rem;
+  color: var(--color-grayish-blue);
+}
+.desactivate {
+  display: none;
+}
+.color__footer {
+  background-color: var(--color-very-dark-grayish-blue);
+}
+
+@media (min-width: 60rem) {
+  .tarjet {
+    grid-template-areas:
+      "imagen cuerpo"
+      "imagen pies";
+    max-width: 70rem;
+  }
+  .share__flecha{
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 20px solid var(--color-very-dark-grayish-blue); /* color del triángulo */
+    transform: translate(0% , 150%);  
+
+
+  }
+
+  .tarjet__img {
+    height: 100%;
+  }
+  .tarjet__img img {
+    height: 100%;
+  }
+
+  .color__footer {
+    background-color: var(--color-light-grayish-blue);
+  }
+
+  .tarjet__perfil-img {
+    width: 4rem;
+  }
+  .tarjet__button {
+    width: 4rem;
+  }
+  
+  .tarjet__footer{
+    position: relative;
+  }
+  .tarjet__share{
+    position: absolute;
+    top: 0; 
+    right: -2rem;   
+    padding-inline: 1rem; 
+    padding-block: 1rem; 
+    display: flex;
+    justify-content: center;   
+    align-items: center;
+    z-index: 2;
+  }
+  .desactivate{
+    display: none ;
+  }
+}
